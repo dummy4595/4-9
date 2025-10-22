@@ -1,0 +1,23 @@
+with open('4.xls','rb') as f:
+    c = f.read()
+import re
+
+rows_data = re.findall(rb'(\d+)[^\d]+(\d+)[^\d]+(\d+)[^\d]+(\d+)[^\d]+(\d+)', c)
+
+count = 0
+for row_bytes in rows_data:
+    nums = [int(x) for x in row_bytes]
+    
+    # 1 условие: все числа различны
+    if len(set(nums)) != 5:
+        continue
+    
+    # 2 условие: сумма двух наибольших ≤ сумме трёх оставшихся
+    sorted_nums = sorted(nums)
+    sum_two_largest = sorted_nums[-1] + sorted_nums[-2]  # два наибольших
+    sum_three_others = sorted_nums[0] + sorted_nums[1] + sorted_nums[2]  # три оставшихся
+    
+    if sum_two_largest <= sum_three_others:
+        count += 1
+
+print(count)
